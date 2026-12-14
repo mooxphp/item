@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Moox\Item\Moox\Plugins;
+namespace Moox\Item\Plugins;
 
 use Filament\Contracts\Plugin;
 use Filament\Panel;
-use Moox\Item\Moox\Entities\Items\Item\ItemResource;
+use Moox\Item\Resources\ItemResource;
 
 class ItemPlugin implements Plugin
 {

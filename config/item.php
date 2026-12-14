@@ -1,5 +1,8 @@
 <?php
 
+use Moox\Item\Models\Item;
+use Moox\Item\Resources\ItemResource;
+
 /*
 |--------------------------------------------------------------------------
 | Moox Configuration
@@ -35,10 +38,40 @@ return [
                     ],
                 ],
             ],
+
+            // No scopes.allowed: Item has no taxonomies/tags/media scoping (dev skeleton).
+            'scopes' => [
+                'registry' => [
+                    'sources' => [
+                        'item' => Item::class,
+                    ],
+                ],
+            ],
         ],
     ],
 
     'relations' => [],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Audit defaults
+    |--------------------------------------------------------------------------
+    |
+    | Empty model/resource entries use moox/audit defaults: fillable attributes
+    | (minus noise like custom_properties), standard CRUD events, log_name from
+    | getResourceName(), and owner_model from the Filament resource.
+    |
+    */
+
+    'audit' => [
+        'enabled' => true,
+        'models' => [
+            Item::class => [],
+        ],
+        'filament' => [
+            ItemResource::class => [],
+        ],
+    ],
 
     /*
     |--------------------------------------------------------------------------
